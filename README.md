@@ -10,6 +10,8 @@ A warm Obsidian theme for technical notes. Terracotta tabs mark the active page,
 | --- | --- |
 | ![Ivory](./screenshots/paper.png) | ![OLED](./screenshots/oled.png) |
 
+Each heading has one copper stroke per level, from H1 to H6. Folder guides align with the parent arrow, and fenced code keeps its left accent in both Reading view and Live Preview.
+
 ## Install
 
 1. Download a preset. Extract its folder into your vault’s hidden `.obsidian/themes/` directory.
@@ -27,3 +29,4 @@ Both presets work offline without plugins. Studio Paper also offers an optional 
 Run `node build.mjs` with Node.js 18+ to regenerate the root theme and both folders in `dist/`. The CSS uses local fonts and inline SVG. No network requests are required.
 
 Independent community project. See [LICENSE](./LICENSE) for usage terms.
+

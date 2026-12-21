@@ -80,16 +80,55 @@ body {
   --code-punctuation:#d7d0c4;--code-tag:#ffab85;--code-important:#ffae7a;
   --code-constant:#e5c4ff;--code-spacing:16px;--code-radius:11px;
 }
-.markdown-rendered pre {border-left:3px solid var(--studio-signal)}
+.markdown-rendered pre,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+  border-inline-start:3px solid var(--studio-signal);
+}
 .markdown-rendered hr {border:0;height:4px;background:radial-gradient(circle,var(--color-base-40) 1px,transparent 1.4px) 0 center/8px 4px}
 .nav-folder-title-content::before {
   content:"";display:inline-block;width:15px;height:15px;vertical-align:-2px;margin-right:8px;
   background:var(--studio-signal);
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z'/%3E%3C/svg%3E") center/contain no-repeat;
 }
-.markdown-rendered h2::before, .markdown-source-view.mod-cm6 .HyperMD-header-2::before {
-  content:"";display:inline-block;width:.27em;height:.77em;border-radius:2px;
-  background:var(--studio-signal);transform:skew(-14deg);margin-right:.45em
+/* One rounded stroke per Markdown heading level. */
+.markdown-rendered h1, .markdown-source-view.mod-cm6 .HyperMD-header-1 {
+  --studio-strokes: none;
+  --studio-gap: 0.46em;
+}
+.markdown-rendered h2, .markdown-source-view.mod-cm6 .HyperMD-header-2 {
+  --studio-strokes: 0.32em 0 currentColor;
+  --studio-gap: 0.78em;
+}
+.markdown-rendered h3, .markdown-source-view.mod-cm6 .HyperMD-header-3 {
+  --studio-strokes: 0.32em 0 currentColor, 0.64em 0 currentColor;
+  --studio-gap: 1.10em;
+}
+.markdown-rendered h4, .markdown-source-view.mod-cm6 .HyperMD-header-4 {
+  --studio-strokes: 0.32em 0 currentColor, 0.64em 0 currentColor, 0.96em 0 currentColor;
+  --studio-gap: 1.42em;
+}
+.markdown-rendered h5, .markdown-source-view.mod-cm6 .HyperMD-header-5 {
+  --studio-strokes: 0.32em 0 currentColor, 0.64em 0 currentColor, 0.96em 0 currentColor, 1.28em 0 currentColor;
+  --studio-gap: 1.74em;
+}
+.markdown-rendered h6, .markdown-source-view.mod-cm6 .HyperMD-header-6 {
+  --studio-strokes: 0.32em 0 currentColor, 0.64em 0 currentColor, 0.96em 0 currentColor, 1.28em 0 currentColor, 1.60em 0 currentColor;
+  --studio-gap: 2.06em;
+}
+.markdown-rendered :is(h1,h2,h3,h4,h5,h6)::before,
+.markdown-source-view.mod-cm6 .HyperMD-header::before {
+  content:"";
+  display:inline-block;
+  width:.18em;
+  height:.74em;
+  margin-inline:.08em var(--studio-gap);
+  vertical-align:-.01em;
+  color:var(--studio-signal);
+  background:currentColor;
+  box-shadow:var(--studio-strokes);
+  border-radius:.07em;
+  transform:skewX(-14deg);
+  pointer-events:none;
 }
 .callout:is([data-callout="question"],[data-callout="example"],[data-callout="note"]) .callout-title {color:var(--studio-accent)}
 .workspace .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title {font-weight:600}
@@ -188,6 +227,13 @@ body.is-phone {
 .is-phone .markdown-rendered .studio-chips {grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}
 .is-phone .studio-chips div::before {height:52px}
 .is-phone .markdown-rendered .image-embed img {border-radius:11px}
+
+
+/* Align guides with parent chevrons, keeping the 17px indentation step. */
+body:not(.is-mobile) .nav-files-container {
+  --nav-item-children-margin-start: -2px;
+  --nav-item-children-padding-start: 18px;
+}
 
 /* Studio OLED, warm outlines */
 body.theme-dark.studio-oled, body.is-mobile.theme-dark.studio-oled {
