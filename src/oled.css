@@ -1,0 +1,20 @@
+/* Studio OLED, warm outlines */
+body.theme-dark.studio-oled, body.is-mobile.theme-dark.studio-oled {
+  --color-base-00:#000; --color-base-05:#080808; --color-base-10:#141311;
+  --color-base-20:#000; --color-base-25:#1c1a18; --color-base-30:#2a2825;
+  --color-base-35:#383531; --color-base-40:#53504a; --color-base-100:#e6e2dc;
+  --background-primary:#000; --background-secondary:#000;
+  --background-primary-alt:#0e0d0c; --background-secondary-alt:#080706;
+  --studio-frame:#000; --studio-side:#000;
+  --studio-shadow:0 0 0 1px #302c28;
+  --studio-ink:#f6f3ef; --studio-wash:#311b12; --studio-signal:#ff8755;
+  --studio-accent:#ffa47a; --text-highlight-bg:#523716;
+  --table-header-background:#121110;
+}
+.theme-dark.studio-oled .markdown-rendered pre, .theme-dark.studio-oled .markdown-source-view.mod-cm6 .HyperMD-codeblock {
+  --code-background:#11100f
+}
+body.theme-dark.studio-oled .status-bar {box-shadow:var(--studio-shadow)}
+body.theme-dark.studio-oled.is-mobile :is(.mobile-navbar,.workspace-drawer) {box-shadow:var(--studio-shadow)}
+
+
